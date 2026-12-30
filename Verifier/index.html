@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Phone Verifier</title>
-<meta name="claude:search" content="A bulk phone line-type verifier for North American numbers. Paste a list, upload a CSV of leads or check one number to label each as mobile, landline, VoIP or toll-free and download the result. Colorful animated gradient background with form-and-table layout, branded reno2reach.">
+<meta name="claude:search" content="A bulk phone line-type verifier for North American numbers. Paste a list, upload a CSV of leads or check one number to label each as mobile, landline, VoIP or toll-free and download the result. Clean, professional business layout, branded reno2reach.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
 :root{color-scheme:light;--bg:#f6f7f9;--card:#fff;--fg:#17202a;--mut:#5d6b7a;--line:#d8dee6;--acc:#0b6e4f;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -22,19 +22,40 @@ h2{color:var(--acc)}button{background:linear-gradient(90deg,#7c3aed,#db2777);col
 .orb{position:fixed;width:45vmax;height:45vmax;border-radius:50%;pointer-events:none;background:radial-gradient(#ffd60066,transparent 65%);top:-12vmax;left:-12vmax;animation:drift 11s ease-in-out infinite alternate}
 .orb+.orb{background:radial-gradient(#00f0ff66,transparent 65%);top:auto;left:auto;bottom:-12vmax;right:-12vmax;animation-delay:-5s}
 @keyframes drift{to{transform:translate(12vmax,8vmax) scale(1.2)}}
-.wm{position:fixed;inset:0;display:grid;place-items:center;z-index:5;pointer-events:none;font-weight:800;font-size:7vw;white-space:nowrap;color:#8884;transform:rotate(-28deg)}
-.badge{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:6;pointer-events:none;background:#000a;color:#fff;border-radius:99px;padding:.35rem .9rem;font-size:.85rem;font-weight:600}
+nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;background:var(--card);border-radius:99px;padding:.5rem .6rem .5rem 1.2rem;box-shadow:0 8px 24px #0004}nav a{background:linear-gradient(90deg,#7c3aed,#db2777);color:#fff;text-decoration:none;font-weight:600;border-radius:99px;padding:.4rem 1rem}
+header,footer{text-align:center;color:#fff;text-shadow:0 1px 4px #0008}header{padding:2.5rem 0 1rem;animation:rise .7s ease both}header h1{font-size:clamp(2rem,7vw,3.4rem);line-height:1.1;margin:0 0 .6rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:1.5rem}.stats div{background:#0004;border-radius:14px;padding:.8rem .4rem}.stats b{display:block;font-size:1.6rem}
+footer{margin-top:2rem;font-weight:600}section{scroll-margin-top:1rem}
+:root{--bg:#f7f9fc;--card:#fff;--fg:#0f172a;--mut:#526077;--line:#e2e8f0;--acc:#1d4ed8;--on:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1120;--card:#131c2e;--fg:#e8eefb;--mut:#9fb0c9;--line:#26334a;--acc:#7aa2ff}}
+:root[data-theme=dark]{--bg:#0b1120;--card:#131c2e;--fg:#e8eefb;--mut:#9fb0c9;--line:#26334a;--acc:#7aa2ff}
+body{background:var(--bg);animation:none;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+header,footer,h1,main>p{color:var(--fg);text-shadow:none}header p,main>p{color:var(--mut)}h1{letter-spacing:-.03em;font-weight:800}
+nav{border:1px solid var(--line);box-shadow:0 4px 16px #0f172a0f}
+nav a,button{background:#1d4ed8;color:#fff}
+section{border:1px solid var(--line);box-shadow:0 8px 24px #0f172a0f}section:hover{transform:none}h2{color:var(--fg)}
+.stats div{background:var(--card);border:1px solid var(--line);color:var(--mut)}.stats b{color:var(--acc)}
+button:hover:enabled{transform:translateY(-1px)}footer{color:var(--mut);font-weight:500}
+body{background:linear-gradient(135deg,#3fbcfd 0%,#159cfc 45%,#0570e6 100%) fixed;font-family:Inter,system-ui,sans-serif}
+header,footer,h1,main>p,header p{color:#fff}
+nav{background:none;border:0;box-shadow:none;padding:.75rem 0;gap:.5rem}nav b{color:#fff;font-size:clamp(1.7rem,6vw,2.4rem);font-weight:800;letter-spacing:-.04em}
+nav a{background:#fff;color:#0f172a;white-space:nowrap;border-radius:12px;padding:.55rem 1.1rem;box-shadow:0 4px 12px #0003}
+section{border:0;border-radius:16px;box-shadow:0 12px 30px #03408a40}
+.stats div{background:#ffffff26;border:1px solid #ffffff4d;color:#fff;border-radius:16px}.stats b{color:#fff}
+button{background:linear-gradient(135deg,#2bb3fd,#0577e8);border-radius:12px}
+footer{color:#fff;font-weight:600}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body><div class="orb"></div><div class="orb"></div><div class="wm" aria-hidden="true">Product of reno2reach</div><div class="badge">Product of reno2reach</div><main>
-<h1>Phone Verifier</h1><p>Line type for US and Canadian numbers. Your numbers stay in this browser.</p><p id="st">Loading database…</p>
-<section><h2>Bulk verify</h2><textarea id="paste" rows="6" aria-label="Numbers, one per line" placeholder="Paste numbers, one per line" style="width:100%;font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.6rem"></textarea>
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap"></head><body><main><nav><b>Reno2Reach</b><a href="#bulk-box">Verify a list</a></nav>
+<header><h1>Know which leads to text and which to call</h1><p>Bulk line-type verification for US and Canadian numbers. Your numbers stay in this browser.</p>
+<div class="stats"><div><b>442</b>area codes</div><div><b>1.5M</b>number blocks</div><div><b>97.7%</b>mobile precision in blind tests</div></div><p id="st">Loading database…</p></header>
+<section id="bulk-box"><h2>Bulk verify</h2><textarea id="paste" rows="6" aria-label="Numbers, one per line" placeholder="Paste numbers, one per line" style="width:100%;font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.6rem"></textarea>
 <div class="row"><button id="bulk" disabled>Verify list</button></div><p>Or upload a CSV:</p><input id="file" type="file" accept=".csv,text/csv" disabled>
 <div id="opts" hidden><div class="row"><label>Phone column <select id="col"></select></label></div>
 <div class="row" id="types"></div><div class="row"><button id="dl">Download CSV</button><span id="msg"></span></div></div>
 <p id="sum"></p><div class="scroll"><table id="tbl"></table></div></section>
 <section><h2>Check one number</h2><div class="row"><input id="num" type="tel" placeholder="(209) 620-5981"><button id="go" disabled>Check</button></div><div id="one" aria-live="polite"></div></section>
 <p>“Mobile” reflects who the number block was assigned to, so numbers ported to another carrier can be wrong. The source tool’s documentation reports 97.7% mobile precision in its blind tests. It does not tell you whether a line is active, and it is not consent to text or call. Region is the area code’s state or province. Database snapshot: August 2026.</p>
-</main>
+<footer>Product of Reno2Reach</footer></main>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.9/bundle/libphonenumber-max.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
 <script>
